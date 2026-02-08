@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<title>Advance Ramzan Mubarak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* TOP AD LINK */
+#adTop{
+    background:#111;
+    padding:10px;
+    font-size:16px;
+}
+#adTop a{
+    color:#00ffcc;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* VIDEO */
+video{
+    width:100%;
+    height:55vh;
+    object-fit:cover;
+}
+
+/* CONTENT */
+.box{ padding:15px; }
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+    margin-top:10px;
+}
+
+#nameMsg{
+    margin-top:10px;
+    font-size:22px;
+    color:#00ffd5;
+}
+
+/* WHATSAPP BUTTON */
+.shareBtn{
+    margin-top:-5px;
+    padding:12px 20px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#25D366;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    cursor:pointer;
+}
+.shareBtn img{ width:30px; }
+
+/* URDU TEXT */
+#urdu{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+    color:red;
+    animation:blink 1s infinite;
+}
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.4;}
+    100%{opacity:1;}
+}
+
+/* FIRECRACKERS */
+.fire{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:boom 1.5s linear infinite;
+}
+@keyframes boom{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:scale(7);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔝 ADSTERRA LINK (TOP) -->
+<div id="adTop">
+👉 <a href="YOUR_ADSTERRA_LINK_HERE" target="_blank">
+Click Here – Special Ramzan Offer
+</a>
+</div>
+
+<!-- 🎥 VIDEO (GITHUB + VERCEL SAFE) -->
+<video muted autoplay loop playsinline preload="auto" controls>
+    <source src="/ramzan2.mp4" type="video/mp4">
+    Your browser does not support the video.
+</video>
+
+<div class="box">
+
+<input type="text" id="name" placeholder="Apna Naam Likhein">
+<div id="nameMsg"></div>
+
+<button class="shareBtn" onclick="shareNow()">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+WhatsApp par Share Karein
+</button>
+
+<div id="urdu">
+آپ کو اور آپ کی فیملی کو ایڈوانس میں رمضان مبارک ہو  
+اس رمضان اللہ آپ کو بے شمار نعمتوں سے نوازے
+</div>
+
+</div>
+
+<script>
+// NAME FROM URL
+const params = new URLSearchParams(window.location.search);
+const from = params.get("from");
+if(from){
+    document.getElementById("nameMsg").innerHTML =
+    "Advance Ramzan Mubarak from <br><b>" + from + "</b>";
+}
+
+// SHARE FUNCTION
+function shareNow(){
+    const name = document.getElementById("name").value || "Tanzeer";
+    const shareLink = location.origin + location.pathname + "?from=" + encodeURIComponent(name);
+    const text = "Advance Ramzan Mubarak from " + name;
+
+    if(navigator.share){
+        navigator.share({
+            title:"Ramzan Mubarak",
+            text:text,
+            url:shareLink
+        });
+    }else{
+        window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + shareLink));
+    }
+}
+
+// FIRECRACKERS (10x)
+for(let i=0;i<150;i++){
+    const f=document.createElement("div");
+    f.className="fire";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    f.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
